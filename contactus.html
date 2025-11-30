@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        /* ------------------------- 1. GENERAL & BACKGROUND ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* ------------------------- 2. NAVIGATION BAR (Mula sa Home Page) ------------------------- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            max-width: 1200px;
+            width: 90%;
+            padding: 0 20px;
+        }
+        
+        .logo-and-text {
+            display: flex; 
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            color: #f0f0f0; 
+        }
+
+        .small-logo-image {
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+            margin-right: 10px; 
+            border-radius: 5px; 
+            background-color: #4b4b4b; 
+            padding: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .main-broski-text {
+            font-size: 1.2em; 
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Right Side: All Navigation Links */
+        .main-nav-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav-group a {
+            color: #f0f0f0;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            padding: 10px 15px;
+            margin: 0 5px;
+            transition: color 0.3s, background-color 0.3s, transform 0.1s;
+        }
+
+        .main-nav-group a:hover {
+            color: #ccc;
+        }
+        
+        .main-nav-group a:active { 
+            color: #fff;
+            background-color: #333; 
+            transform: scale(0.98); 
+        }
+
+        /* *** HIGHLIGHT PARA SA CONTACT US PAGE *** */
+        .main-nav-group a.active {
+            background-color: #4b4b4b;
+            border-radius: 5px;
+        }
+
+        /* ------------------------- 3. CONTACT US CONTENT ------------------------- */
+        .contact-content {
+            width: 90%;
+            max-width: 1200px;
+            flex-grow: 1;
+            padding: 50px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 1;
+        }
+        
+        /* Left Side: Info */
+        .contact-info {
+            width: 45%;
+            padding-right: 5%;
+        }
+
+        .contact-title {
+            font-size: 3.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+
+        .detail-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .detail-group p {
+            margin: 0;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .detail-group a {
+            color: #f0f0f0;
+            text-decoration: none;
+            display: block;
+        }
+
+        .detail-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Icons - You need to replace these with actual icon characters or images (e.g., Font Awesome) */
+        .icon {
+            font-size: 1.5em;
+            color: #a0a0a0; /* Grayish color for icons */
+            width: 30px; 
+            text-align: center;
+        }
+        
+        /* Right Side: Form Container */
+        .form-container {
+            width: 50%;
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4b4b4b; /* Input background color */
+            color: #f0f0f0;
+            font-size: 1em;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #a0a0a0;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #6a6a6a; /* Button color */
+            color: #f0f0f0;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #7b7b7b;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Year */
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .contact-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-info, .form-container {
+                width: 100%;
+                padding: 0;
+                padding-bottom: 30px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .contact-title {
+                font-size: 2.5em;
+            }
+            
+            .detail-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="navbar">
+        <div class="nav-links">
+            <div class="logo-and-text">
+                <a href="home.html" class="logo-link">
+                    <img src="broski.png" alt="Bro-ski Logo" class="small-logo-image">
+                    <span class="main-broski-text">BROSKI</span> 
+                </a>
+            </div>
+
+            <div class="main-nav-group">
+                <a href="home.html">HOME</a>
+                <a href="product.html">PRODUCTS</a>
+                <a href="contact.html" class="active">CONTACT US</a> <a href="aboutus.html">ABOUT US</a> 
+                <a href="login.html">LOG OUT</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-content">
+        
+        <div class="contact-info">
+            
+            <h1 class="contact-title">CONTACT US</h1>
+            
+            <p>
+                Feel free to use the form or drop us an email. Old-fashioned phone calls work too.
+            </p>
+            
+            <div class="contact-details">
+                
+                <div class="detail-group">
+                    <span class="icon">📞</span> <p>
+                        09241587625<br>
+                        09263487516
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <span class="icon">📧</span> <p>
+                        <a href="mailto:broski_perfumeshop@gmail.com">broski_perfumeshop@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <span class="icon">📍</span> <p>
+                        421 Purok 6, Sta. Lucia Calumpit, Bulacan
+                    </p>
+                </div>
+
+            </div>
+            
+        </div>
+        
+        <div class="form-container">
+            <form action="mailto:YOUR_TARGET_EMAIL@example.com" method="post" enctype="text/plain">
+                
+                <div class="form-row">
+                    <input type="text" name="First Name" placeholder="First Name" required>
+                    <input type="text" name="Last Name" placeholder="Last Name" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="email" name="Email" placeholder="Email" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="tel" name="Phone" placeholder="Phone (optional)">
+                </div>
+                
+                <div class="form-row">
+                    <textarea name="Message" placeholder="Message" required></textarea>
+                </div>
+                
+                <input type="submit" value="SUBMIT" class="btn-submit">
+            
+            </form>
+        </div>
+        
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+</body>
+</html>

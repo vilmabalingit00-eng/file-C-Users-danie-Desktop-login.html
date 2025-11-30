@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <style>
+        /* ------------------------- CSS STYLES (NO CHANGES HERE) ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        .login-box { 
+            background-color: rgba(50, 48, 48, 0.9); 
+            padding: 40px;
+            padding-bottom: 20px;
+            border-radius: 25px; 
+            width: 100%;
+            max-width: 350px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .login-box h2 {
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 10px;
+            border: none;
+            background-color: #3b3b3b; 
+            color: #f0f0f0;
+            border-radius: 10px; 
+            font-size: 1em;
+            box-sizing: border-box;
+            text-transform: none; 
+        }
+
+        .input-field::placeholder {
+             text-transform: uppercase;
+        }
+        
+        .password-wrapper {
+            position: relative; 
+            margin-bottom: 20px;
+        }
+        
+        .password-wrapper .input-field {
+            padding-right: 70px; 
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px; 
+            top: 50%;
+            transform: translateY(-50%);
+            color: gray; 
+            font-size: 0.8em;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: gray;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .remember-me label {
+            font-size: 0.9em;
+            color: #ccc;
+            cursor: pointer;
+        }
+        
+        .remember-me input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: green; 
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #3b3b3b;
+            color: #f0f0f0;
+            border: 1px solid #777;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #4f4f4f;
+        }
+
+        .link-text {
+            color: #f0f0f0;
+            font-size: 0.9em;
+            margin-top: 15px;
+            text-align: center;
+            display: block;
+        }
+        
+        .link-text a {
+            color: #f0f0f0;
+            text-decoration: underline;
+            margin-left: 5px;
+        }
+
+        .link-text a:hover {
+            color: gray;
+        }
+
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+        /* ------------------------- END CSS STYLES ------------------------- */
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="login-box">
+        <h2>LOG IN</h2>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="email" class="input-field" id="loginEmail" placeholder="EMAIL" required>
+            </div>
+            
+            <div class="input-group password-wrapper">
+                <input type="password" class="input-field" id="loginPassword" placeholder="PASSWORD" required>
+                <span class="password-toggle" id="toggleLoginPassword">SHOW</span>
+            </div>
+            
+            <div class="remember-me">
+                <div>
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember Me</label>
+                </div>
+                <a href="forgotpassword.html" style="color: #f0f0f0; text-decoration: underline; font-size: 0.9em;">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="submit-btn">LOG IN</button>
+            
+            <p class="link-text">
+                Don't have an account? 
+                <a href="signup.html">Sign Up</a>
+            </p>
+        </form>
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailField = document.getElementById('loginEmail');
+            const passwordField = document.getElementById('loginPassword');
+            const togglePassword = document.getElementById('toggleLoginPassword');
+            const form = document.getElementById('loginForm');
+            const rememberMeCheckbox = document.getElementById('rememberMe');
+
+            // --- 1. INITIAL SETUP / Load Saved Credentials ---
+            
+            // Default account setup (if no signup was ever done) - ITO ANG VALIDATION DATA
+            if (!localStorage.getItem('userEmail')) {
+                localStorage.setItem('userEmail', 'default@email.com');
+                localStorage.setItem('userPassword', '12345');
+                localStorage.setItem('userFirstName', 'Demo');
+            }
+
+            // Check for and load 'Remember Me' credentials
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            const rememberedPassword = localStorage.getItem('rememberedPassword');
+
+            if (rememberedEmail && rememberedPassword) {
+                // KUNG NAKA-CHECK ANG REMEMBER ME, DOON LANG ILALABAS ANG SAVED DATA
+                emailField.value = rememberedEmail;
+                passwordField.value = rememberedPassword;
+                rememberMeCheckbox.checked = true;
+            } else {
+                // KUNG HINDI NAKA-CHECK, WALANG LALABAS NA DATA SA FIELDS (BLANKO)
+                emailField.value = '';
+                passwordField.value = '';
+                rememberMeCheckbox.checked = false;
+            }
+
+
+            // --- 2. SHOW/HIDE PASSWORD LOGIC ---
+            togglePassword.addEventListener('click', function() {
+                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                this.textContent = (type === 'password' ? 'SHOW' : 'HIDE');
+            });
+
+            // --- 3. LOGIN LOGIC (With Remember Me Save/Clear) ---
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const inputEmail = emailField.value;
+                const inputPassword = passwordField.value;
+
+                // Permanent Validation Data
+                const savedEmail = localStorage.getItem('userEmail');
+                const savedPassword = localStorage.getItem('userPassword');
+                const savedName = localStorage.getItem('userFirstName') || 'Bro-ski User';
+
+                if (!savedEmail || !savedPassword) {
+                    alert("Error: No existing account found. Please Sign Up first.");
+                    return;
+                }
+
+                if (inputEmail === savedEmail && inputPassword === savedPassword) {
+                    
+                    // Logic to Save/Clear credentials based on Checkbox state
+                    if (rememberMeCheckbox.checked) {
+                        localStorage.setItem('rememberedEmail', inputEmail);
+                        localStorage.setItem('rememberedPassword', inputPassword);
+                    } else {
+                        // Kapag successful login pero in-uncheck ang 'Remember Me', i-clear ang remembered data.
+                        localStorage.removeItem('rememberedEmail');
+                        localStorage.removeItem('rememberedPassword');
+                    }
+                    
+                    // SUCCESS! Redirect
+                    alert(`Login Successful! Welcome, ${savedName}.`);
+                    window.location.href = "home.html"; 
+                } else {
+                    alert("Error: Invalid email or password. Please try again.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

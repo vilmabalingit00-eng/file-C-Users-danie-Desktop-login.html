@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Checkout Receipt</title>
+    <style>
+        /* ------------------------- 1. GENERAL & BACKGROUND ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* ------------------------- 2. NAVIGATION BAR (Simplified) ------------------------- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 20px 5%; 
+            background-color: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-link {
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            color: #f0f0f0; 
+        }
+
+        .small-logo-image {
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+            margin-right: 10px; 
+            border-radius: 5px; 
+            background-color: #4b4b4b; 
+            padding: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .main-broski-text {
+            font-size: 1.2em; 
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* UPDATED: Home Button Styling */
+        .home-btn {
+            text-decoration: none;
+            color: #f0f0f0;
+            /* Inayos ang kulay para mas mukhang button */
+            background-color: gray; 
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1em;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .home-btn:hover {
+            background-color: gray;
+        }
+
+        /* ------------------------- 3. RECEIPT CONTENT ------------------------- */
+        .receipt-container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            margin: 50px 0;
+            background-color: rgba(30, 30, 30, 0.95); 
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #555;
+            padding-bottom: 15px;
+        }
+        
+        .receipt-header h1 {
+            font-size: 2.5em;
+            color: #967969;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .receipt-header p {
+            font-size: 0.9em;
+            color: #ccc;
+            margin: 5px 0 0;
+        }
+
+        /* Receipt Table */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .receipt-table th, .receipt-table td {
+            padding: 10px 0;
+            text-align: left;
+        }
+        
+        .receipt-table th {
+            border-bottom: 1px solid #555;
+            text-transform: uppercase;
+            color: #aaa;
+        }
+        
+        .receipt-table td {
+            border-bottom: 1px dashed #333;
+        }
+
+        .receipt-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .receipt-summary {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px dashed #555;
+            text-align: right;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .receipt-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+
+        .receipt-footer p {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        
+        .order-number {
+            color: #967969;
+            font-weight: bold;
+        }
+        
+        /* Footer Year */
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+        
+        /* ------------------------- 4. ACTION BUTTONS ------------------------- */
+        .print-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #699679; /* Green/Teal for Print action */
+            color: #fff;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .print-btn:hover {
+            background-color: #76a98a;
+        }
+        
+        /* Media Query to hide elements when printing */
+        @media print {
+            .navbar, .footer-year, .print-btn {
+                display: none;
+            }
+            .receipt-container {
+                box-shadow: none; 
+                margin: 0;
+                border-radius: 0;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function getCart() {
+            const cart = localStorage.getItem('broskiCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+        
+        function clearCart() {
+            localStorage.removeItem('broskiCart');
+        }
+
+        function generateReceipt() {
+            const cart = getCart();
+            const receiptBody = document.getElementById('receiptItems');
+            const receiptTotal = document.getElementById('receiptTotal');
+            const receiptContainer = document.getElementById('receiptContainer');
+            
+            if (cart.length === 0) {
+                // Kung walang laman ang cart, posibleng na-clear na o direkta ang user dito
+                receiptContainer.innerHTML = `
+                    <div class="receipt-header">
+                        <h1>TRANSACTION FAILED</h1>
+                        <p>No items found in your last transaction.</p>
+                    </div>
+                    <p class="empty-message">Please return to the Products page to start a new order.</p>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let html = '';
+
+            cart.forEach(item => {
+                const subtotal = item.quantity * item.price;
+                total += subtotal;
+                
+                html += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td style="text-align:center;">${item.quantity}</td>
+                        <td style="text-align:right;">₱${item.price.toFixed(2)}</td>
+                        <td style="text-align:right;">₱${subtotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+
+            // Display table
+            receiptBody.innerHTML = html;
+            
+            // Display Total
+            const totalHtml = `
+                <p>Subtotal: ₱${total.toFixed(2)}</p>
+                <p>Shipping Fee: ₱50.00</p>
+                <p style="font-size: 1.5em; color: #967969;">GRAND TOTAL: ₱${(total + 50).toFixed(2)}</p>
+            `;
+            receiptTotal.innerHTML = totalHtml;
+
+            // Clear the cart from Local Storage AFTER showing the receipt
+            clearCart();
+        }
+        
+        function generateOrderNumber() {
+            return 'ORD-' + Math.floor(Math.random() * 900000 + 100000);
+        }
+
+        // Function para makuha ang current date at i-format
+        function getCurrentDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            return `${mm}/${dd}/${yyyy}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            generateReceipt();
+            document.getElementById('orderNum').textContent = generateOrderNumber();
+            document.getElementById('receiptDate').textContent = getCurrentDate();
+        });
+    </script>
+
+    <div class="background-overlay"></div>
+
+    <div class="navbar">
+        <a href="home.html" class="logo-link">
+            <img src="broski.png" alt="Bro-ski Logo" class="small-logo-image">
+            <span class="main-broski-text">BROSKI</span> 
+        </a>
+        <a href="product.html" class="home-btn"> &#x21B6;</a>
+    </div>
+
+    <div class="receipt-container" id="receiptContainer">
+        
+        <div class="receipt-header">
+            <h1>ORDER CONFIRMATION</h1>
+            <p>Thank you for shopping with Broski!</p>
+            <p>Order Number: <span class="order-number" id="orderNum"></span></p>
+            <p style="font-size: 0.8em; margin-top: 10px;">Date: <span id="receiptDate"></span></p>
+        </div>
+        
+        <table class="receipt-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th style="text-align:center;">Qty</th>
+                    <th style="text-align:right;">Price</th>
+                    <th style="text-align:right;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="receiptItems">
+                </tbody>
+        </table>
+
+        <div class="receipt-summary" id="receiptTotal">
+            </div>
+        
+        <div class="receipt-footer">
+            <p>This is a demonstration receipt.</p>
+            <p>Your order will be processed and shipped within 3-5 business days.</p>
+        </div>
+        
+        <button class="print-btn" onclick="window.print()">
+            &#x1F5A8; Print Receipt
+        </button>
+        
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+</body>
+</html>

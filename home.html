@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        /* ------------------------- 1. GENERAL & BACKGROUND ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* ------------------------- 2. NAVIGATION BAR (FIXED) ------------------------- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10; /* Tiyak na clickable */
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            max-width: 1200px;
+            width: 90%;
+            padding: 0 20px;
+        }
+        
+        /* Left Side: Logo Image and BROSKI text */
+        .logo-and-text {
+            display: flex; 
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            color: #f0f0f0; 
+        }
+
+        .small-logo-image {
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+            margin-right: 10px; 
+            border-radius: 5px; 
+            background-color: #4b4b4b; 
+            padding: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .main-broski-text {
+            font-size: 1.2em; 
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Right Side: All Navigation Links */
+        .main-nav-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav-group a {
+            color: #f0f0f0;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            padding: 10px 15px;
+            margin: 0 5px;
+            transition: color 0.3s, background-color 0.3s, transform 0.1s;
+        }
+
+        .main-nav-group a:hover {
+            color: #ccc;
+        }
+        
+        .main-nav-group a:active { 
+            color: #fff;
+            background-color: #333; 
+            transform: scale(0.98); 
+        }
+
+        .main-nav-group a.active {
+            background-color: #4b4b4b;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column; 
+                align-items: flex-start; 
+            }
+
+            .logo-and-text {
+                margin-bottom: 15px; 
+            }
+
+            .main-nav-group {
+                flex-wrap: wrap; 
+                justify-content: center; 
+                width: 100%;
+            }
+
+            .main-nav-group a {
+                margin: 5px 10px; 
+            }
+        }
+        
+        /* ------------------------- 3. MAIN CONTENT (Hero) ------------------------- */
+        .hero-section {
+            width: 100%;
+            max-width: 1200px;
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: flex-start; 
+            padding: 0 5%;
+            /* Inalis ang margin-top:-100px para mas bumaba ang content dahil nawala ang Learn More */
+            z-index: 1;
+        }
+        
+        .main-title {
+            font-family: 'Times New Roman', serif; 
+            font-size: 5em;
+            font-weight: normal;
+            margin: 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #f0f0f0; 
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1em;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* ------------------------- 4. BUTTONS & FOOTER ------------------------- */
+        
+        .btn-buy {
+            background-color: #4b4b4b; 
+            color: #f0f0f0;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.1s; 
+            margin-top: 20px;
+            border: 1px solid #4b4b4b; 
+            margin-bottom: 100px; /* Dagdag space sa ilalim ng BUY NOW button */
+        }
+
+        .btn-buy:hover {
+            background-color: #6a6a6a;
+        }
+
+        .btn-buy:active {
+            background-color: #3b3b3b; 
+            transform: scale(0.98);
+        }
+        
+        /* Tinanggal ang .learn-more-section, .learn-more-line, at .btn-learn-more styles dito */
+
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="navbar">
+        <div class="nav-links">
+            <div class="logo-and-text">
+                <a href="home.html" class="logo-link">
+                    <img src="broski.png" alt="Bro-ski Logo" class="small-logo-image">
+                    <span class="main-broski-text">BROSKI</span> 
+                </a>
+            </div>
+
+            <div class="main-nav-group">
+                <a href="home.html" class="active">HOME</a>
+                <a href="product.html">PRODUCTS</a>
+                <a href="contactus.html">CONTACT US</a>
+                <a href="aboutus.html">ABOUT US</a>
+                <a href="login.html">LOG OUT</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        
+        <h1 class="main-title">The Art of Perfume</h1>
+        
+        <p class="subtitle">A JOURNEY THROUGH FRAGRANCE</p>
+        
+        <p class="description">Exploring the World of Perfume Creation</p>
+        
+        <a href="product.html" class="btn-buy">BUY NOW</a>
+        
+        </div>
+    
+    <div class="footer-year">2025</div>
+
+</body>
+</html>

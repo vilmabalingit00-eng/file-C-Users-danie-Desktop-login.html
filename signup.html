@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        /* Pangkalahatang Estilo - Consistent sa Login Page */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Image/Overlay */
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* Sign Up Form Box */
+        .signup-box {
+            background-color: rgba(50, 48, 48, 0.9); 
+            padding: 40px;
+            padding-bottom: 20px;
+            border-radius: 25px; 
+            width: 100%;
+            max-width: 350px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .signup-box h2 {
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px 10px;
+            border: none;
+            background-color: #3b3b3b; 
+            color: #f0f0f0;
+            border-radius: 10px; 
+            font-size: 1em;
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
+
+        .input-field::placeholder {
+            color: #a0a0a0;
+        }
+        
+        /* Styles para sa Password Toggle (Show/Hide Text Link) */
+        .password-wrapper {
+            position: relative; 
+            margin-bottom: 20px;
+        }
+        
+        /* Padding sa kanan para hindi matakpan ang SHOW/HIDE link */
+        .password-wrapper .input-field {
+            padding-right: 70px; 
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px; 
+            top: 50%;
+            transform: translateY(-50%);
+            color: gray; /* Accent color */
+            font-size: 0.8em;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: gray;
+        }
+
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #3b3b3b;
+            color: #f0f0f0;
+            border: 1px solid #777;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .submit-btn:hover {
+            background-color: #4f4f4f;
+        }
+
+        /* Log In Link */
+        .login-link-text {
+            color: #f0f0f0;
+            font-size: 0.9em;
+            margin-top: 15px;
+            text-align: center;
+            display: block;
+        }
+
+        .login-link-text a {
+            color: #f0f0f0;
+            text-decoration: underline;
+            margin-left: 5px;
+        }
+        
+        /* Footer (Year) */
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="signup-box">
+        <h2>SIGN UP</h2>
+        
+        <form id="signupForm">
+            <div class="input-group">
+                <input type="text" class="input-field" id="firstName" placeholder="FIRST NAME" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" class="input-field" id="lastName" placeholder="LAST NAME" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="email" class="input-field" id="email" placeholder="EMAIL" required>
+            </div>
+            
+            <div class="input-group password-wrapper">
+                <input type="password" class="input-field" id="password" placeholder="PASSWORD" required>
+                <span class="password-toggle" id="togglePassword">SHOW</span>
+            </div>
+            
+            <div class="input-group password-wrapper">
+                <input type="password" class="input-field" id="confirmPassword" placeholder="CONFIRM PASSWORD" required>
+                <span class="password-toggle" id="toggleConfirmPassword">SHOW</span>
+            </div>
+            
+            <button type="submit" class="submit-btn">SUBMIT</button>
+            
+            <p class="login-link-text">
+                Already have an account? 
+                <a href="login.html">Log In</a>
+            </p>
+        </form>
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordField = document.getElementById('password');
+            const confirmPasswordField = document.getElementById('confirmPassword');
+            const togglePassword = document.getElementById('togglePassword');
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const form = document.getElementById('signupForm');
+
+            // --- 1. SHOW/HIDE PASSWORD LOGIC ---
+            // Generic Toggle Function
+            function setupPasswordToggle(field, toggle) {
+                toggle.addEventListener('click', function() {
+                    const type = field.getAttribute('type') === 'password' ? 'text' : 'password';
+                    field.setAttribute('type', type);
+                    
+                    // Palitan ang text ng toggle
+                    this.textContent = (type === 'password' ? 'SHOW' : 'HIDE');
+                });
+            }
+
+            setupPasswordToggle(passwordField, togglePassword);
+            setupPasswordToggle(confirmPasswordField, toggleConfirmPassword);
+
+
+            // --- 2. FORM SUBMISSION AND ACCOUNT SIMULATION LOGIC ---
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Pigilan ang default form submission
+                
+                const pass = passwordField.value;
+                const confPass = confirmPasswordField.value;
+                
+                // Kunin ang iba pang field values
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+
+                // 2a. Password Match Validation
+                if (pass !== confPass) {
+                    alert("Error: Passwords do not match! Please check your inputs.");
+                    confirmPasswordField.focus();
+                    return;
+                }
+                
+                // 2b. Check kung may existing account na
+                if (localStorage.getItem('userEmail')) {
+                    alert("Warning: An account already exists locally. Overwriting the previous account.");
+                }
+
+                // 2c. SAVE USER DATA TO LOCAL STORAGE (Simulated Database)
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userPassword', pass);
+                localStorage.setItem('userFirstName', firstName);
+                localStorage.setItem('userLastName', lastName);
+                
+                alert("Sign Up successful! Your account has been saved locally. Redirecting to Log In page.");
+                
+                // 2d. REDIRECT SA LOGIN PAGE
+                window.location.href = "login.html"; 
+            });
+        });
+    </script>
+</body>
+</html>

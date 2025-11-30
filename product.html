@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <style>
+        /* ------------------------- 1. GENERAL & BACKGROUND ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); /* Gamitin ang background image mo */
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* ------------------------- 2. NAVIGATION BAR ------------------------- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            max-width: 1200px;
+            width: 90%;
+            padding: 0 20px;
+        }
+        
+        .logo-and-text {
+            display: flex; 
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            color: #f0f0f0; 
+        }
+
+        .small-logo-image {
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+            margin-right: 10px; 
+            border-radius: 5px; 
+            background-color: #4b4b4b; 
+            padding: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .main-broski-text {
+            font-size: 1.2em; 
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .main-nav-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav-group a {
+            color: #f0f0f0;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            padding: 10px 15px;
+            margin: 0 5px;
+            transition: color 0.3s, background-color 0.3s, transform 0.1s;
+        }
+
+        .main-nav-group a:hover {
+            color: #ccc;
+        }
+        
+        .main-nav-group a:active { 
+            color: #fff;
+            background-color: #333; 
+            transform: scale(0.98); 
+        }
+
+        /* *** HIGHLIGHT PARA SA PRODUCTS PAGE *** */
+        .main-nav-group a.active {
+            background-color: #4b4b4b;
+            border-radius: 5px;
+        }
+
+        /* ------------------------- 3. PRODUCTS CONTENT ------------------------- */
+        .products-content {
+            width: 90%;
+            max-width: 1200px;
+            flex-grow: 1;
+            padding: 50px 0;
+            z-index: 1;
+            position: relative; /* Para sa View Cart button */
+        }
+        
+        .page-title {
+            font-size: 3.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            display: inline-block; /* Para sumunod ang border sa text */
+        }
+        
+        .product-categories {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .category-link {
+            text-decoration: none;
+            color: #f0f0f0;
+            display: block;
+            width: 30%;
+            padding: 20px;
+            transition: transform 0.3s ease, background-color 0.3s;
+            border-radius: 10px;
+        }
+        
+        .category-link:hover {
+            transform: scale(1.05);
+            background-color: rgba(75, 75, 75, 0.3);
+        }
+        
+        .category-link:active {
+            transform: scale(1.03);
+            background-color: rgba(75, 75, 75, 0.6);
+        }
+
+        .category-name {
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #777;
+            padding-bottom: 5px;
+        }
+
+        .product-icon {
+            height: 200px; 
+            width: 100%; 
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .category-link:hover .product-icon {
+            opacity: 1;
+        }
+        
+        /* Icon Styling */
+        .icon-shape {
+            fill: none;
+            stroke: #f0f0f0; 
+            stroke-width: 2px;
+            width: 100%;
+            max-width: 150px;
+            height: 100%;
+        }
+
+        /* View Cart Button on Products Page */
+        .view-cart-btn-products {
+            position: absolute;
+            top: 50px; /* Adjust as needed */
+            right: 0;
+            background-color: gray; /* Brownish color */
+            color: #fff;
+            padding: 10px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            z-index: 1;
+        }
+
+        .view-cart-btn-products:hover {
+            background-color: #868381;
+        }
+        
+        .view-cart-btn-products:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Year */
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .product-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            .category-link {
+                width: 80%;
+                margin-bottom: 40px;
+            }
+            .page-title {
+                text-align: center;
+                display: block; /* Para maging full width ulit ang border */
+            }
+            .view-cart-btn-products {
+                position: static; /* Remove absolute positioning on small screens */
+                margin-top: 20px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-nav-group {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav-group a {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function viewCart() {
+            window.location.href = 'cart.html';
+        }
+    </script>
+
+    <div class="background-overlay"></div>
+
+    <div class="navbar">
+        <div class="nav-links">
+            <div class="logo-and-text">
+                <a href="home.html" class="logo-link">
+                    <img src="broski.png" alt="Bro-ski Logo" class="small-logo-image">
+                    <span class="main-broski-text">BROSKI</span> 
+                </a>
+            </div>
+
+            <div class="main-nav-group">
+                <a href="home.html">HOME</a>
+                <a href="products.html" class="active">PRODUCTS</a> 
+                <a href="contactus.html">CONTACT US</a>
+                <a href="aboutus.html">ABOUT US</a> 
+                <a href="login.html">LOG OUT</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-content">
+        
+        <h1 class="page-title">BROSKI PRODUCTS</h1>
+        
+        <button class="view-cart-btn-products" onclick="viewCart()">VIEW CART</button>
+        
+        <div class="product-categories">
+            
+            <a href="mensperfume.html" class="category-link">
+                <p class="category-name">MEN'S PERFUME</p>
+                <div class="product-icon">
+                    <svg class="icon-shape" viewBox="0 0 200 200">
+                        <path d="M70,10 L130,10 Q140,10 140,20 L140,170 Q140,190 100,190 Q60,190 60,170 L60,20 Q60,10 70,10 Z" />
+                        <rect x="75" y="5" width="50" height="20" rx="5" />
+                        <line x1="100" y1="25" x2="100" y2="170" />
+                    </svg>
+                </div>
+            </a>
+
+            <a href="kidsperfume.html" class="category-link">
+                <p class="category-name">KID'S PERFUME</p>
+                <div class="product-icon">
+                    <svg class="icon-shape" viewBox="0 0 200 200">
+                        <path d="M70,10 L130,10 L130,150 Q130,180 100,180 Q70,180 70,150 Z" />
+                        <rect x="80" y="0" width="40" height="15" rx="5" />
+                    </svg>
+                </div>
+            </a>
+
+            <a href="bodyspray.html" class="category-link">
+                <p class="category-name">BODY SPRAY</p>
+                <div class="product-icon">
+                    <svg class="icon-shape" viewBox="0 0 200 200">
+                        <rect x="65" y="30" width="70" height="150" rx="10" />
+                        <rect x="85" y="10" width="30" height="20" rx="5" />
+                        <path d="M100,10 L100,0" stroke="#f0f0f0" stroke-width="2px" />
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+        
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+</body>
+</html>

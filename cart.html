@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        /* ------------------------- 1. GENERAL & BACKGROUND ------------------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('qq.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) grayscale(0.8);
+            z-index: -2;
+        }
+
+        /* ------------------------- 2. NAVIGATION BAR ------------------------- */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 20px 5%; 
+            background-color: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-and-text {
+            display: flex; 
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none; 
+            display: flex;
+            align-items: center;
+            color: #f0f0f0; 
+        }
+
+        .small-logo-image {
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+            margin-right: 10px; 
+            border-radius: 5px; 
+            background-color: #4b4b4b; 
+            padding: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .main-broski-text {
+            font-size: 1.2em; 
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Back Button Style (Go back to Products List) */
+        .back-button {
+            text-decoration: none;
+            color: #f0f0f0;
+            background-color: #4b4b4b;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1.5em;
+            line-height: 1;
+            transition: background-color 0.3s, transform 0.1s;
+            display: inline-block;
+        }
+        
+        .back-button:hover {
+            background-color: #6a6a6a;
+        }
+
+        /* ------------------------- 3. CART CONTENT ------------------------- */
+        .cart-content {
+            width: 90%;
+            max-width: 900px;
+            flex-grow: 1;
+            padding: 50px 0;
+            z-index: 1;
+            background-color: rgba(30, 30, 30, 0.8); 
+            border-radius: 15px;
+            margin: 50px 0;
+            padding: 40px;
+        }
+        
+        .cart-title {
+            font-size: 3em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+        }
+
+        /* Table Styling */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+
+        .cart-table th {
+            background-color: #4b4b4b;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        
+        .cart-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Quantity Controls in Cart */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .qty-controls .qty-btn {
+            background-color: #555;
+            color: #f0f0f0;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s;
+            line-height: 1;
+        }
+
+        .qty-controls .qty-btn:hover {
+            background-color: #777;
+        }
+
+        .qty-controls .qty-input {
+            width: 40px;
+            text-align: center;
+            padding: 5px 0;
+            border: 1px solid #4b4b4b;
+            background-color: #2a2a2a;
+            color: #f0f0f0;
+            font-size: 1em;
+            margin: 0 5px;
+            -moz-appearance: textfield;
+        }
+
+        /* Remove Button Style */
+        .remove-btn {
+            background-color: #a04040; 
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        
+        .remove-btn:hover {
+            background-color: #c05050;
+        }
+
+        .empty-message {
+            text-align: center;
+            font-size: 1.2em;
+            padding: 50px 0;
+            color: #ccc;
+        }
+
+        /* Total Section */
+        .cart-summary {
+            text-align: right;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #555;
+        }
+
+        /* Checkout Button */
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #967969; 
+            color: #fff;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #a98a76;
+        }
+
+        /* Footer Year */
+        .footer-year {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            font-size: 0.8em;
+            color: #555;
+            z-index: 1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cart-content {
+                width: 95%;
+                padding: 20px;
+            }
+            .cart-table, .cart-table thead, .cart-table tbody, .cart-table th, .cart-table td, .cart-table tr {
+                display: block;
+            }
+            .cart-table thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            .cart-table td {
+                padding-left: 50%;
+                text-align: right;
+            }
+            .cart-table td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                text-align: left;
+                color: #ccc;
+            }
+            .qty-controls {
+                justify-content: flex-end; /* Align controls to the right on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function getCart() {
+            const cart = localStorage.getItem('broskiCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('broskiCart', JSON.stringify(cart));
+        }
+
+        function removeItem(itemId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== itemId);
+            saveCart(cart);
+            displayCart(); 
+        }
+        
+        function updateQuantity(itemId, change) {
+            let cart = getCart();
+            const item = cart.find(i => i.id === itemId);
+
+            if (item) {
+                const newQuantity = item.quantity + change;
+
+                if (newQuantity < 1) {
+                    if (confirm(`Do you want to remove ${item.name} from the cart?`)) {
+                        removeItem(itemId);
+                        return;
+                    } else {
+                        item.quantity = 1; 
+                    }
+                } else {
+                    item.quantity = newQuantity;
+                }
+                
+                saveCart(cart);
+                displayCart(); // Re-render the cart
+            }
+        }
+
+        function displayCart() {
+            const cart = getCart();
+            const cartBody = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            let total = 0;
+            let html = '';
+
+            if (cart.length === 0) {
+                document.getElementById('cartContainer').innerHTML = 
+                    '<h1 class="cart-title">SHOPPING CART</h1><p class="empty-message">Your cart is empty. Time to find your scent!</p>';
+                return;
+            }
+
+            cart.forEach(item => {
+                const subtotal = item.quantity * item.price;
+                total += subtotal;
+                
+                html += `
+                    <tr>
+                        <td data-label="Product">${item.name}</td>
+                        <td data-label="Price">₱${item.price.toFixed(2)}</td>
+                        <td data-label="Quantity">
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+                                <input type="number" class="qty-input" value="${item.quantity}" readonly>
+                                <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                            </div>
+                        </td>
+                        <td data-label="Subtotal">₱${subtotal.toFixed(2)}</td>
+                        <td data-label="Action">
+                            <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('cartItems').innerHTML = html;
+            cartTotal.innerHTML = `Total: ₱${total.toFixed(2)}`;
+        }
+        
+        // **UPDATED: May confirmation dialog na bago mag-redirect**
+        function checkout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                 alert("Your cart is empty! Add items first.");
+                 return;
+            }
+            
+            // Gumamit ng confirm() para magtanong
+            if (confirm("Are you sure you want to proceed to checkout and finalize your order?")) {
+                // I-redirect sa checkout page kapag OK
+                window.location.href = 'checkout.html';
+            } else {
+                // Mananatili sa cart page kapag Cancel
+                alert("Checkout canceled. You can continue shopping or modify your cart.");
+            }
+        }
+
+        // Display cart immediately when page loads
+        document.addEventListener('DOMContentLoaded', displayCart);
+    </script>
+
+    <div class="background-overlay"></div>
+
+    <div class="navbar">
+        <div class="logo-and-text">
+            <a href="home.html" class="logo-link">
+                <img src="broski.png" alt="Bro-ski Logo" class="small-logo-image">
+                <span class="main-broski-text">BROSKI</span> 
+            </a>
+        </div>
+        
+        <a href="product.html" class="back-button">
+            &#x21B6; 
+        </a>
+    </div>
+
+    <div class="cart-content" id="cartContainer">
+        
+        <h1 class="cart-title">SHOPPING CART</h1>
+        
+        <table class="cart-table" id="cartTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th> 
+                </tr>
+            </thead>
+            <tbody id="cartItems">
+                </tbody>
+        </table>
+
+        <div class="cart-summary" id="cartTotal">
+            </div>
+        
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        
+    </div>
+    
+    <div class="footer-year">2025</div>
+
+</body>
+</html>
